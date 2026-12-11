@@ -1,5 +1,5 @@
 {
-  "name": "Расписание КИТЭКа",
+  "name": "Расписание Китэк",
   "short_name": "Расписание",
   "icons": [
     {
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#A9C7FF",
+  "background_color": "111318",
   "display": "standalone"
 }
