@@ -23,8 +23,8 @@ export default defineConfig({
                 globPatterns: ["**/*{html,css,js,ico,png,svg}"],
             },
             manifest: {
-                theme_color: "#405F90",
-                background_color: "#F9F9FF",
+                theme_color: "#F9F9FF",
+                background_color: "#405F90",
                 icons: [
                     {
                         purpose: "maskable",
