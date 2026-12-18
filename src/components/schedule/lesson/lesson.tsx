@@ -1,4 +1,5 @@
 import type { LessonDTO } from "@/api"
+import { AiTag } from "@/components/schedule/aiTag/aiTag"
 import styles from "./lesson.module.scss"
 import { useClientStore } from "@/store"
 
@@ -21,23 +22,37 @@ export const Lesson = ({ number, time, items }: LessonDTO) => {
                             </span>
                             {item.location && (
                                 <span
-                                    className={
-                                        styles.lesson__details__secondary
-                                    }
+                                    className={[
+                                        styles.lesson__details__secondary,
+                                        item.is_ai
+                                            ? styles[
+                                                  "lesson__details__secondary_ai"
+                                              ]
+                                            : "",
+                                    ]
+                                        .filter(Boolean)
+                                        .join(" ")}
                                 >
                                     {item.location}
+                                    {item.is_ai && <AiTag />}
                                 </span>
                             )}
                         </div>
-                        <span className={styles.lesson__details__tertiary} onClick={() => {
-                            setSelectedClient(item.partner)
-                        }}>
+                        <span
+                            className={styles.lesson__details__tertiary}
+                            onClick={() => {
+                                setSelectedClient(item.partner)
+                            }}
+                        >
                             {item.partner}
                         </span>
                     </div>
                 </article>,
                 items.length > 1 && index == 0 && (
-                    <div key={`sep-${index}`} className={styles.lesson__divider} />
+                    <div
+                        key={`sep-${index}`}
+                        className={styles.lesson__divider}
+                    />
                 ),
             ])}
         </ul>

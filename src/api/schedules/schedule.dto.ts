@@ -21,6 +21,8 @@ export interface LessonItemDTO {
     type: string
     partner: string
     location: string
+    /** Кабинет распознан нейросетью по фотографии расписания. */
+    is_ai?: boolean
 }
 
 export interface ClientsResponse {
